@@ -80,26 +80,58 @@ const photos = [
 ];
 let current = 0;
 const photo = $('#photo img');
+const dialog = $('dialog');
+const largePhoto = $('dialog img');
+function showPhoto(image, size) {
+  const [id, description] = photos[current];
+  image.src = `preview/photos/IMG_${id}-${size}.webp`;
+  image.alt = description;
+}
 function turnPage(direction) {
   current = (current + direction + photos.length) % photos.length;
-  const [id, description] = photos[current];
-  photo.src = 'CountDown/images/IMG_' + id + '.JPG';
-  photo.alt = description;
+  showPhoto(photo, 960);
+  if (dialog.open) showPhoto(largePhoto, 1920);
   $('.controls b').textContent = two(current + 1);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('figure').animate([{opacity:.65,transform:'rotate(-3deg)'},{opacity:1,transform:'rotate(0)'}],{duration:320});
   }
 }
 $$('.controls button').forEach((button, i) => button.onclick = () => turnPage(i ? 1 : -1));
-const dialog = $('dialog');
 $('#photo').onclick = () => {
-  $('dialog img').src = photo.src;
-  $('dialog img').alt = photo.alt;
+  showPhoto(largePhoto, 1920);
   dialog.showModal();
 };
 dialog.onclick = event => {
-  if (event.target !== $('dialog img')) dialog.close();
+  if (event.target !== largePhoto) dialog.close();
 };
+
+// 纵向交给浏览器滚动。滑动结束时忽略同一次手势产生的点击，避免误开放大图。
+function enableSwipe(surface) {
+  let start;
+  let dragged = false;
+  surface.addEventListener('pointerdown', event => {
+    if (!event.isPrimary || event.button !== 0) return;
+    dragged = false;
+    start = { id: event.pointerId, x: event.clientX, y: event.clientY };
+    surface.setPointerCapture(event.pointerId);
+  });
+  surface.addEventListener('pointercancel', () => { start = null; });
+  surface.addEventListener('pointerup', event => {
+    if (start?.id !== event.pointerId) return;
+    const dx = event.clientX - start.x;
+    const dy = event.clientY - start.y;
+    start = null;
+    dragged = Math.hypot(dx, dy) > 12;
+    if (Math.abs(dx) >= 36 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+      turnPage(dx < 0 ? 1 : -1);
+    }
+  });
+  surface.addEventListener('click', event => {
+    if (dragged && event.detail > 0) event.stopImmediatePropagation();
+  }, true);
+}
+enableSwipe($('#photo'));
+enableSwipe(largePhoto);
 
 const piano = $('#piano');
 const voice = $('#voice');

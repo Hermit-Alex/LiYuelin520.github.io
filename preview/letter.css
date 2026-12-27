@@ -58,6 +58,7 @@ h1 span svg{position:absolute;bottom:-.17em;left:-3%;width:108%;height:.22em;col
 figure{position:relative;padding:4.5% 4.5% 0}
 figure:before,.landscape:before{content:"";position:absolute;top:-3%;left:30%;width:40%;height:8%;background:repeating-linear-gradient(93deg,#d3af7e16 0 1px,transparent 1px 4px),#efd8acbf;clip-path:polygon(0 0,100% 0,99% 17%,100% 32%,99% 52%,100% 71%,99% 80%,100% 100%,0 100%,1% 85%,0 62%,1% 43%,0 25%,1% 16%);transform:rotate(-12deg);z-index:1;pointer-events:none}
 #photo{display:block;width:100%;cursor:zoom-in}
+#photo,dialog img{touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
 #photo img{width:100%;display:block;aspect-ratio:1/1.04;object-fit:cover;object-position:50% 48%}
 figcaption{justify-content:center;gap:3%;padding:5.8% 0;font:clamp(15px,1.65vw,24px)/1.25 "Gochi Hand",cursive;color:#614740}
 figcaption svg{width:1.1em;height:1.1em;color:var(--rose);transform:rotate(-10deg)}
@@ -76,7 +77,7 @@ h2{font:normal clamp(27px,2.8vw,43px)/1.45 var(--serif);margin:10px 0 24px}
 .hint button,.dates a{color:var(--rose);text-decoration:underline;text-underline-offset:5px;line-height:42px}
 #lines button{display:block;text-align:left;width:100%;min-height:52px;padding:8px 0;border-bottom:1px solid #b9a59647;font:italic clamp(19px,1.75vw,25px)/1.45 Georgia,serif}
 #lines button:hover{color:var(--rose)}
-#lines button[lang=zh-CN]{font:400 clamp(17px,1.55vw,23px)/1.65 KaiTi,STKaiti,var(--serif);color:#983d49;animation:ink .4s}
+#lines button[lang=zh-CN]{font:400 clamp(19px,1.55vw,23px)/1.75 KaiTi,STKaiti,var(--serif);color:#792e3b;animation:ink .4s}
 @keyframes ink{from{opacity:.1;transform:translateY(3px)}}
 .signature{margin-top:28px}
 .signature .script{font-size:25px}
@@ -143,6 +144,25 @@ dialog button{position:absolute;top:8px;right:8px;background:#342322b8;border-ra
   .signature .script{font-size:14px}
   .actions{gap:14px}
   .primary{padding:0 15px}
+}
+@media(max-width:760px) and (max-height:760px){
+  #home{padding:78px 0 65px}
+  .cover{gap:32px}
+  .intro .script{font-size:21px}
+  h1{font-size:min(11.5vw,6.3svh);margin:4px 0 13px}
+  .actions{margin-top:13px}
+  .album{width:min(63%,max(185px,34svh))}
+  figcaption{font-size:clamp(12px,2.2svh,16px)}
+  .controls{top:calc(100% + 13px)}
+}
+@media(max-width:760px) and (max-height:620px){
+  #home{padding-top:72px;padding-bottom:58px}
+  .cover{gap:25px}
+  .intro .script{font-size:18px}
+  h1{font-size:35px;margin:2px 0 11px}
+  .since{font-size:16px;line-height:1.6}
+  .actions{margin-top:10px}
+  .album{width:min(62%,max(180px,32svh))}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
