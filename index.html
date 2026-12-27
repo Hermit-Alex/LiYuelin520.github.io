@@ -7,8 +7,8 @@
   <title>写给玥林的信 · Yuelin 520</title>
   <link rel="icon" href="favicon.png">
   <link rel="stylesheet" href="fonts.css">
-  <link rel="stylesheet" href="preview/letter.css?v=2">
-  <script defer src="preview/letter.js?v=2"></script>
+  <link rel="stylesheet" href="preview/letter.css?v=3">
+  <script defer src="preview/letter.js?v=3"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -51,7 +51,9 @@
           <div class="stack">
             <figure>
               <button type="button" id="photo" aria-label="放大照片">
-                <img src="preview/photos/IMG_0936-960.webp" alt="紫色灯光下，手拿发光气球的玥林" fetchpriority="high" draggable="false">
+                <img src="preview/photos/IMG_0936-960.webp" data-large="preview/photos/IMG_0936-1920.webp" alt="紫色灯光下，手拿发光气球的玥林" fetchpriority="high" draggable="false">
+                <img hidden src="preview/photos/IMG_2021-960.webp" data-large="preview/photos/IMG_2021-1920.webp" alt="戴着墨镜，喝着椰子的玥林" fetchpriority="low" draggable="false">
+                <img hidden src="preview/photos/IMG_1495-960.webp" data-large="preview/photos/IMG_1495-1920.webp" alt="窗前的阳光和两只小熊" fetchpriority="low" draggable="false">
               </button>
               <figcaption lang="en">You are the love of my life <svg aria-hidden="true"><use href="#heart"/></svg></figcaption>
             </figure>
@@ -88,7 +90,7 @@
       </div>
     </section>
   </main>
-  <dialog aria-label="放大查看照片"><button aria-label="关闭照片">×</button><img alt="" draggable="false"></dialog>
+  <dialog aria-label="放大查看照片"><button aria-label="关闭照片">×</button><div class="zoom"></div></dialog>
   <div id="status" role="status"></div>
 </body>
 </html>

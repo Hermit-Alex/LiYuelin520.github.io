@@ -73,36 +73,59 @@ function tick() {
 tick();
 setInterval(tick, 1000);
 
-const photos = [
-  ['0936', $('#photo img').alt],
-  ['2021', '戴着墨镜，喝着椰子的玥林'],
-  ['1495', '窗前的阳光和两只小熊']
-];
+// 照片顺序只在 HTML 中定义。未解码完成前保留原来的照片和编号。
+const photos = $$('#photo img');
 let current = 0;
-const photo = $('#photo img');
+let requested = 0;
+let revision = 0;
 const dialog = $('dialog');
-const largePhoto = $('dialog img');
-function showPhoto(image, size) {
-  const [id, description] = photos[current];
-  image.src = `preview/photos/IMG_${id}-${size}.webp`;
-  image.alt = description;
+const zoom = $('.zoom');
+async function showZoom(photo) {
+  const preview = photo.cloneNode();
+  preview.hidden = false;
+  zoom.replaceChildren(preview);
+  const full = new Image();
+  full.draggable = false;
+  full.alt = photo.alt;
+  full.src = photo.dataset.large;
+  try {
+    await full.decode();
+    if (zoom.firstChild === preview) zoom.replaceChildren(full);
+  } catch {
+    // 大图加载失败时仍可查看对应的预览图。
+  }
 }
-function turnPage(direction) {
-  current = (current + direction + photos.length) % photos.length;
-  showPhoto(photo, 960);
-  if (dialog.open) showPhoto(largePhoto, 1920);
+async function turnPage(direction) {
+  requested = (requested + direction + photos.length) % photos.length;
+  const request = ++revision;
+  const photo = photos[requested];
+  if (requested === current) return;
+  try {
+    if (photo.complete && !photo.naturalWidth) photo.src = photo.src;
+    await photo.decode();
+  } catch {
+    if (request !== revision) return;
+    requested = current;
+    showWarning('照片暂时无法加载，请稍后再试。');
+    return;
+  }
+  if (request !== revision) return;
+  photos[current].hidden = true;
+  current = requested;
+  photo.hidden = false;
   $('.controls b').textContent = two(current + 1);
+  if (dialog.open) showZoom(photo);
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
     $('figure').animate([{opacity:.65,transform:'rotate(-3deg)'},{opacity:1,transform:'rotate(0)'}],{duration:320});
   }
 }
 $$('.controls button').forEach((button, i) => button.onclick = () => turnPage(i ? 1 : -1));
 $('#photo').onclick = () => {
-  showPhoto(largePhoto, 1920);
+  showZoom(photos[current]);
   dialog.showModal();
 };
 dialog.onclick = event => {
-  if (event.target !== largePhoto) dialog.close();
+  if (!zoom.contains(event.target)) dialog.close();
 };
 
 // 纵向交给浏览器滚动。滑动结束时忽略同一次手势产生的点击，避免误开放大图。
@@ -131,7 +154,7 @@ function enableSwipe(surface) {
   }, true);
 }
 enableSwipe($('#photo'));
-enableSwipe(largePhoto);
+enableSwipe(zoom);
 
 const piano = $('#piano');
 const voice = $('#voice');
@@ -148,6 +171,11 @@ function showPlayback() {
   });
 }
 let warning;
+function showWarning(message) {
+  $('#status').textContent = message;
+  clearTimeout(warning);
+  warning = setTimeout(() => $('#status').textContent = '', 3500);
+}
 [piano,voice].forEach(audio => {
   audio.addEventListener('play', showPlayback);
   audio.addEventListener('pause', showPlayback);
@@ -160,9 +188,7 @@ $$('[data-sound]').forEach(button => button.onclick = async () => {
     await audio.play();
   } catch (error) {
     if (error.name === 'AbortError') return;
-    $('#status').textContent = '这段声音暂时无法播放，请稍后再试。';
-    clearTimeout(warning);
-    warning = setTimeout(() => $('#status').textContent = '', 3500);
+    showWarning('这段声音暂时无法播放，请稍后再试。');
     showPlayback();
   }
 });
