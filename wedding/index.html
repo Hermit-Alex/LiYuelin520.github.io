@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#fff6ee">
+  <title>我们的积木婚礼 · Yuelin 520</title>
+  <link rel="icon" href="../favicon.png">
+  <link rel="stylesheet" href="../fonts.css">
+  <link rel="stylesheet" href="wedding.css">
+  <script defer src="vendor/three.js"></script>
+  <script defer src="garden.js"></script>
+  <script defer src="shading.js?v=hand-in-hand-2"></script>
+  <script defer src="sculpt.js?v=hand-in-hand"></script>
+  <script defer src="couple.js?v=hand-in-hand"></script>
+  <script defer src="guests.js?v=hand-in-hand-2"></script>
+  <script defer src="party.js?v=hand-in-hand"></script>
+  <script defer src="scene.js?v=guest-focus"></script>
+</head>
+<body>
+  <main>
+    <canvas id="scene" tabindex="0" aria-label="积木婚礼现场。拖动旋转，滚轮或双指缩放，也可以使用方向键和加减键。在合影中点选新人或宾客看近景，按回车切换宾客，按 Esc 返回。"></canvas>
+    <header>
+      <a href="../index.html#home" aria-label="回到情书" id="back" class="glass">
+        <svg viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7"/></svg><span>回到情书</span>
+      </a>
+      <h1><span lang="en">Our Wedding</span>我们的积木婚礼</h1>
+      <div class="tools">
+      <button class="glass" id="save" hidden aria-label="保存合影" title="保存合影">
+        <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg><span>保存合影</span>
+      </button>
+      <button class="glass" id="reset" aria-label="重置视角" title="重置视角">
+        <svg viewBox="0 0 24 24"><path d="M4 4v6h6M4 10a8.3 8.3 0 1 1 1.4 7"/></svg>
+      </button>
+      </div>
+    </header>
+    <div class="glass zoom" role="group" aria-label="缩放">
+      <button aria-label="放大" title="放大"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button>
+      <button aria-label="缩小" title="缩小"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+    </div>
+    <footer>
+      <div class="glass" id="views" role="group" aria-label="婚礼取景">
+        <button data-view="party" aria-pressed="false"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="15" rx="3"/><path d="m7 6 2-3h6l2 3"/><circle cx="12" cy="13.5" r="4"/></svg>合影</button>
+        <button data-view="couple" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M12 21C8 17 2 13 2 8a5.3 5.3 0 0 1 10-2 5.3 5.3 0 0 1 10 2c0 5-6 9-10 13Z"/></svg>我们俩</button>
+        <button data-view="all" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="m12 2 10 5.2v10L12 22 2 17.2v-10Zm0 20V12L2 7.2M12 12l10-4.8M7 5l10 4.6"/></svg>全景</button>
+        <button data-view="flowers" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 21V11a9 9 0 0 1 18 0v10M7 21V11a5 5 0 0 1 10 0v10M2 21h6m8 0h6M3 13l4-2m10 0 4 2M6 5l3 3m6 0 3-3"/></svg>花门</button>
+        <button data-view="cat" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 10V3l6 3q3-1 6 0l6-3v7q4 11-9 11T3 10ZM8 12v1m8-1v1m-5 2 1 1 1-1"/></svg>小猫</button>
+        <button data-view="record" aria-pressed="false"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="2.4"/><path d="M6 12a6 6 0 0 1 6-6m6 6a6 6 0 0 1-6 6"/></svg>唱片桌</button>
+      </div>
+      <p id="tip">拖动旋转 · 滚轮或双指缩放</p>
+    </footer>
+    <div role="status" id="status">正在搭建我们的婚礼…</div>
+    <dialog aria-label="我们的婚礼合影">
+      <img id="print" alt="我们的积木婚礼大合影">
+      <form method="dialog">
+        <button>返回</button>
+        <span>也可长按照片保存</span>
+        <a download="我们的积木婚礼.jpg" id="download">下载合影</a>
+      </form>
+    </dialog>
+  </main>
+</body>
+</html>
