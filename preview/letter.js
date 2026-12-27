@@ -189,8 +189,7 @@ function stopAutostart() {
   startEvents.forEach(type => document.removeEventListener(type, startMusic, startOptions));
 }
 async function startMusic(event) {
-  if (event?.target.closest?.('[data-sound]')) return;
-  if (!piano.paused || !voice.paused) return;
+  if (event?.target.closest?.('[data-sound="piano"]') || !piano.paused) return;
   try {
     await piano.play();
   } catch (error) {
@@ -205,10 +204,9 @@ if (piano.paused) startMusic();
 else stopAutostart();
 
 $$('[data-sound]').forEach(button => button.onclick = async () => {
-  stopAutostart();
   const audio = button.dataset.sound === 'voice' ? voice : piano;
+  if (audio === piano) stopAutostart();
   if (!audio.paused) return audio.pause();
-  (audio === voice ? piano : voice).pause();
   try {
     await audio.play();
   } catch (error) {
