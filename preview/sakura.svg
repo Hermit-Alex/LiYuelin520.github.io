@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 460 345">
+  <defs>
+    <radialGradient id="pink" cy=".96" r="1">
+      <stop stop-color="#c54a5d"/><stop offset=".32" stop-color="#ee889b"/><stop offset=".77" stop-color="#ffced2"/><stop offset="1" stop-color="#f9b3ba"/>
+    </radialGradient>
+    <g id="petal">
+      <path fill="url(#pink)" d="M0 1C-8-4-22-26-7-33Q-4-35 0-30Q5-37 10-31C19-22 7-5 0 1"/>
+      <path d="M0-3Q-1-13-6-25M0-4L1-27M1-4L9-23" stroke="#fff7ee" stroke-width=".6" opacity=".52" fill="none"/>
+    </g>
+    <g id="flower">
+      <use xlink:href="#petal"/>
+      <use xlink:href="#petal" transform="rotate(75) scale(.95)"/>
+      <use xlink:href="#petal" transform="rotate(147)"/>
+      <use xlink:href="#petal" transform="rotate(218) scale(1.05 .92)"/>
+      <use xlink:href="#petal" transform="rotate(288)"/>
+      <path d="M0 0L-9-6M0 0L-3-11M0 0L6-10M0 0L9 2M0 0L-6 8M0 0L4 7" fill="none" stroke="#fce9b9" stroke-width="1"/>
+      <g fill="#fff5c8">
+        <circle cx="-9" cy="-6" r="1.7"/><circle cx="-3" cy="-11" r="1.5"/><circle cx="6" cy="-10" r="1.6"/><circle cx="9" cy="2" r="1.6"/><circle cx="-6" cy="8" r="1.7"/><circle cx="4" cy="7" r="1.4"/>
+      </g>
+    </g>
+    <g id="bud">
+      <path d="M0 0C-5-22-26-19-17-7Q-10 2 0 0" fill="#e88490"/>
+      <path d="M0 0Q-5-14-16-12Q-5-8 0 0" fill="#ffbdbe"/>
+    </g>
+    <g id="spray">
+      <path d="M0 0Q-13-23-51-25M-28-19L-32-43M-15-13Q-47-10-59 3" stroke="#aa6766" stroke-width="2" fill="none"/>
+      <use xlink:href="#bud" x="-51" y="-25"/>
+      <use xlink:href="#bud" transform="translate(-32 -43) rotate(36) scale(.85)"/>
+      <use xlink:href="#flower" transform="translate(-46 2) rotate(-22) scale(.72 .62)"/>
+      <use xlink:href="#flower" transform="translate(-10 -13) rotate(42) scale(.8)"/>
+      <use xlink:href="#flower" transform="translate(12 12) rotate(18) scale(.65 .54)"/>
+    </g>
+  </defs>
+  <g fill="#896057">
+    <path d="M460 2L408 43L356 61L306 92L243 95L187 128L114 144L40 178L116 141L186 122L240 88L302 81L351 48L405 26L438 0Z"/>
+    <path d="M461 48Q406 93 396 125L342 173L328 245L337 169L389 119Q401 84 447 45L461 27Z"/>
+    <path d="M319 77L237 50L168 51L88 34L163 55L239 56L305 85M400 117L381 182L419 249L411 311L414 249L376 182L392 123M191 124L150 106L76 95L149 108L187 129"/>
+  </g>
+  <g opacity=".85">
+    <use xlink:href="#spray" transform="translate(107 43) rotate(-18) scale(.85)"/>
+    <use xlink:href="#spray" transform="translate(254 53) rotate(21)"/>
+    <use xlink:href="#spray" transform="translate(160 111) rotate(6) scale(.9)"/>
+    <use xlink:href="#spray" transform="translate(78 159) rotate(-49) scale(.74)"/>
+    <use xlink:href="#spray" transform="translate(363 151) rotate(-51)"/>
+    <use xlink:href="#spray" transform="translate(399 218) rotate(-94) scale(.86)"/>
+    <use xlink:href="#spray" transform="translate(423 59) rotate(-44) scale(1.4)"/>
+    <use xlink:href="#flower" transform="translate(309 79) rotate(20) scale(1.12)"/>
+    <use xlink:href="#flower" transform="translate(345 34) rotate(15) scale(.87)"/>
+    <use xlink:href="#flower" transform="translate(209 122) rotate(-24) scale(.72)"/>
+    <use xlink:href="#flower" transform="translate(416 298) rotate(-14) scale(.78)"/>
+    <use xlink:href="#bud" transform="translate(329 235) rotate(-127)"/>
+  </g>
+</svg>
