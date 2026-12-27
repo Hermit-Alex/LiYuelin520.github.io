@@ -180,7 +180,32 @@ function showWarning(message) {
   audio.addEventListener('play', showPlayback);
   audio.addEventListener('pause', showPlayback);
 });
+
+// 浏览器可能禁止有声自动播放。首次有效交互时重试，手动操作优先。
+const startEvents = ['click', 'touchend', 'keydown'];
+const startOptions = {capture: true, passive: true};
+function stopAutostart() {
+  piano.autoplay = false;
+  startEvents.forEach(type => document.removeEventListener(type, startMusic, startOptions));
+}
+async function startMusic(event) {
+  if (event?.target.closest?.('[data-sound]')) return;
+  if (!piano.paused || !voice.paused) return;
+  try {
+    await piano.play();
+  } catch (error) {
+    if (error.name !== 'NotAllowedError') stopAutostart();
+    showPlayback();
+  }
+}
+startEvents.forEach(type => document.addEventListener(type, startMusic, startOptions));
+piano.addEventListener('play', stopAutostart, {once:true});
+showPlayback();
+if (piano.paused) startMusic();
+else stopAutostart();
+
 $$('[data-sound]').forEach(button => button.onclick = async () => {
+  stopAutostart();
   const audio = button.dataset.sound === 'voice' ? voice : piano;
   if (!audio.paused) return audio.pause();
   (audio === voice ? piano : voice).pause();
